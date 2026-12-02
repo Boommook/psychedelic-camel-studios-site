@@ -1,0 +1,44 @@
+---
+title: "Blog Post 4"
+date: "2026-12-02"
+excerpt: "A discussion of our work during the fifth and sixth week of the term, in which we have continued development, specifically of gameplay."
+tags: ["Production"]
+---
+
+## Technical Work
+
+### Cole
+
+Over the past two weeks, the majority of my work has been focused on further developing the environment and expanding the variety of hallucination effects. I continued working on dorm rooms by sourcing and integrating a few additional assets, including posters. The posters in each room depend on both the type of room and messiness level. Example posters include Minecraft in the gamer room and Bladee in the stoner room. The goal was to make the rooms feel more lived-in and reflect the personalities of the students who might occupy them. I considered adding more variation to the posters to make the rooms feel more distinct, even if they are the same “personality” type, but that will only be done if time permits.
+
+Additionally, I added themed RA bulletin boards to the project, though they are not yet implemented in the levels to avoid conflicts. These boards relay the setting of the game to the player: it is Thanksgiving break and Twizz, Jonatan, and Benjamin are the RAs for Camelot Hall. I accomplished this by creating one actual board blueprint and dynamically assigning the material based on a theme enumerator.
+
+I also added multiple new hallucination effects. One of which was a procedural material that makes the hallway carpet appear to move beneath the player. This was done by manipulating the texture coordinates using sine waves, creating the illusion of the carpet waving and shifting. Another material-based effect that I created was a dark snake silhouette that moves around the surfaces of objects. The effect is procedurally animated within the material, allowing it to be applied to objects without needed a separate animated mesh. Both the moving floor and snake materials have variables to increase the movement over time. I also developed another post-processing effect that distorts the player’s vision around a moving focal point that bends the perspective in a vortex. Unlike our existing wave distortion, which warps the screen along the horizontal and vertical axes, this effect adds rotational distortion. I integrated the effect into our existing hallucination system, so that the intensity scales over time with the player’s hallucination level.
+
+### Berenis
+
+The past few weeks, I have been working on adding content and designing the experience for the first level where Twizz first gets a call from the community advisor and starts his rounds. Some of the additions I’ve made are likely practical across levels. I worked on scripting the level, dealing with NavMesh issues, dialogue widgetting on screen, and most recently, I have been working on object pick up functionality. While working on adding the shadow entity to the level, I realized that the collision box was interfering with the NavMesh and AI Controller interaction. To fix this, I modified the cell sizes for the NM and minimized the collision box for the shadow entity. It can still be improved but so far the entity ends up walking to the middle of the halfway, waiting there for a bit, and then moving into the destination room only to despawn there. I created some helper function to send out the Entity to handle how it acts in that level.
+
+Aside from that, we now have a speech widget that can be called to script dialogues within each level. All we have to do is enter the character name and the speech text as we call the helper function.
+
+I have been working on object pick up functionality. Created a vase named “Emotional Support Vase” to work on this, located in the common room. Added a socket to Twizz’s right hand, attached the object to Twizz, set up the interaction flow, and also to accompany this changed the interaction mechanism a little bit. Initially we were doing a simple line trace. However, one issue with line trace is that it is very primitive: If I am to pick up a small object, I have to struggle with aiming the camera towards the object. Instead, I realized the quick solution was to switch to box tracing. So now we just send out a Box Trace by object (Box trace by channel was malfunctioning with our Interactable Base objects)
+
+Right now, my main struggle is figuring out how LFS corrupted our skeletal mesh interaction on my buffer branch before I push my changes onto main. Unfortunately, on this buffer branch, Twizz moves as stiff as a bloke deep on a heavy trip.
+
+### Chloe
+
+These past few weeks, I’ve been working on getting all the sound effects and music implemented into the game and linked with the menu. All of the sound effects and music is now connected to the audio menu and adjusts with the rest of the sounds, and I’m currently linking a few of the sounds to specific objects and movements (doors opening/closing, etc.) and providing more sounds for my team members to use while implementing puzzles and gameplay events. One sound I had fun creating was the dorm party sound for one of the events in level 2. I took 2 separate sound files of music and muffled talking, overlapped them, adjusted the volume to match each other, looped them seamlessly for a natural sound, and cut it off at the right interval for when the audio loops in game. Outside of audio, I’m also currently working on level progression and making the staircase the place where you move to the next level, so once I figure that out our first and second levels will be interconnected and this should solidify our gameplay structure for the Beta build next week.
+
+### Brandon
+
+During the last few weeks, I have mainly been working on implementing puzzles and experiences as a whole into level 2. The bulk of this has been taking the ideas that we had on paper for how we wanted the level to play out and make that a reality. One of the biggest issues during this was lighting. When we made the environment, we added light panels that had a material that made them sort of glow, but not actually give off any light, but we never noticed that because Unreal was automatically increasing the exposure so that the level could be seen. This led to me struggling to figure out how to turn out the lights until, with the help of Sarah in class, we discovered it being the exposure. To fix it, we added an unbounded post processing volume that makes the exposure manual rather than auto-changing, and adding new rect lights to the level on the light panels to make it so the level is actually visible. From there on, implementing the lighting effects that were important to the feel of the level went much more smoothly. Other than that, things did not really heavily impede any progress as I was creating the level. I worked a lot with the doors, mainly just updating how they are interacted with to make them less glitchy, as well as making it so they can be force closed or force opened to allow for the doors to open on their own. Next the goal will be to polish the experience in the levels to make the player experience better.
+
+### Domenic
+
+Over the past couple of weeks I continued to help with getting more systems working. I also have been working on cleaning up the ui so that it looks cleaner and fits more in line with the rest of the ui. The main way that I've been cleaning up the ui is by making sure the fonts that are used are consistent between different ui elements (dialogue, prompts, menus) as well as the placement on the screen so that it doesn’t interfere with the players view of the level. I’ve also been helping wherever I can so that everything comes together well and things are able to be set up and implemented in a way that works well with other aspects of the game. I also have been assisting berenis with the object pickup functionality and getting the object interact and attaching function to connect.
+
+## Artistic Work
+
+### Trevor
+
+Since the last blog, I have completed/adjusted a few things to Twizz’s character and modeled something new. First of all, I fixed Twizz’s shoulder as it kept poking through his shirt. This was, mostly, fixed by using a morph target and a bit of weight painting. Speaking of morph targets, I applied them to Twizz in Unreal so he starts in a more natural pose. He also blinks and breathes. I have also figured out how to make Twizz bend using Bone to Modify. I recently created hair for Twizz in 3ds Max and implemented it into Unreal, but it is currently in a very glitchy state and also the wrong color. This will be debugged. I also recently modeled the hallucination creature for the game. It looks like a creepier version of Twizz. I need to UV Unwrap, rig, and implement it into Unreal.
